@@ -112,6 +112,8 @@
   --int-node-stroke: #cad8e7;
   --int-text: #52647a;
   --int-core-text: #0f1b33;
+  --flow-line-from: #0891b2;
+  --flow-line-to: #0e9f6e;
 }
 
 :root[data-theme="dark"] {
@@ -202,6 +204,8 @@
   --int-node-stroke: #2a3866;
   --int-text: #94a3c7;
   --int-core-text: #eaf0ff;
+  --flow-line-from: #2ddaf0;
+  --flow-line-to: #3de6b0;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -633,6 +637,31 @@ button { border: 0; background: none; cursor: pointer; }
 .integration-svg .int-core-text { fill: var(--int-core-text); }
 .integration-svg text { font-family: var(--font-display); }
 
+/* Process flow */
+.flow-card { margin-top: 48px; padding: 34px 36px 30px; }
+.flow-card + .product-list { margin-top: 22px; }
+.flow-head { text-align: center; }
+.flow-head h3 { margin-top: 10px; font-size: clamp(1.25rem, 2vw, 1.55rem); font-weight: 700; letter-spacing: -.01em; }
+.flow-head p { max-width: 560px; margin: 10px auto 0; color: var(--muted); font-size: 13.5px; line-height: 1.75; }
+.flow-diagram { margin-top: 28px; }
+.flow-svg { width: 100%; height: auto; max-width: 1120px; margin-inline: auto; }
+.flow-svg-mobile { display: none; max-width: 360px; }
+.flow-svg text { font-family: var(--font-display); }
+.flow-stop-from { stop-color: var(--flow-line-from); }
+.flow-stop-to { stop-color: var(--flow-line-to); }
+.flow-arrow-to { fill: var(--flow-line-to); }
+.flow-arrow-from { fill: var(--flow-line-from); }
+.flow-node { fill: var(--mock-card-bg); stroke: var(--mock-card-border); stroke-width: 1.2; }
+.flow-step { fill: var(--primary); font-size: 11px; font-weight: 700; letter-spacing: 2px; }
+.flow-label { fill: var(--foreground); font-size: 15.5px; font-weight: 700; }
+.flow-line, .flow-loop { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-dasharray: 5 5; animation: flowMarch 1.6s linear infinite; }
+@keyframes flowMarch { to { stroke-dashoffset: -20; } }
+.flow-pill { fill: var(--surface); stroke: var(--mock-card-border); stroke-width: 1; }
+.flow-pill-text { fill: var(--muted-strong); font-size: 11.5px; font-weight: 600; letter-spacing: .5px; }
+.flow-svg-mobile .flow-step { font-size: 10.5px; letter-spacing: 1.5px; }
+.flow-svg-mobile .flow-label { font-size: 15px; }
+.flow-pill-text-rot { font-size: 10.5px; letter-spacing: 1px; }
+
 /* Contact */
 .contact-grid {
   display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(280px, 1fr);
@@ -863,6 +892,9 @@ button { border: 0; background: none; cursor: pointer; }
   .capability-card { padding: 24px; }
   .product-card { grid-template-columns: 1fr; gap: 26px; padding: 28px; }
   .mock-panel { min-height: 220px; }
+  .flow-card { padding: 28px 24px 24px; }
+  .flow-svg-desktop { display: none; }
+  .flow-svg-mobile { display: block; }
   .contact-grid { grid-template-columns: 1fr; }
   .email-card { min-height: auto; }
   .email-tips { margin-top: 10px; }
@@ -893,6 +925,10 @@ button { border: 0; background: none; cursor: pointer; }
   .product-card { padding: 23px 20px; border-radius: 14px; }
   .tag { font-size: 10.5px; padding: 6px 9px; }
   .mock-panel { padding: 13px; min-height: 190px; border-radius: 11px; }
+  .flow-card { padding: 22px 18px 20px; }
+  .flow-head h3 { font-size: 1.15rem; }
+  .flow-head p { font-size: 12.5px; }
+  .flow-diagram { margin-top: 22px; }
   .kanban-title { font-size: 8px; padding: 4px 6px; }
   .kanban-card { padding: 7px; gap: 5px; }
   .contact-card { padding: 22px 19px; border-radius: 14px; }
@@ -916,6 +952,7 @@ button { border: 0; background: none; cursor: pointer; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .js .reveal { opacity: 1; transform: none; }
+  .flow-line, .flow-loop { animation: none; }
 }
 
 /* Unified 5px corner radius for rectangular components */
@@ -932,6 +969,7 @@ button { border: 0; background: none; cursor: pointer; }
 .icon-box,
 .capability-card,
 .product-card,
+.flow-card,
 .mock-panel,
 .kanban-title,
 .kanban-card,
@@ -1181,6 +1219,141 @@ button { border: 0; background: none; cursor: pointer; }
           <span class="eyebrow">我们的产品</span>
           <h2 id="products-title">把方法论落地的数字化工具</h2>
           <p class="section-lead">围绕流程、产出与集成三大场景，提供开箱即用的产品能力。</p>
+        </div>
+        <div class="flow-card glass reveal" style="--delay:0ms">
+          <div class="flow-head">
+            <span class="eyebrow">业务流程闭环</span>
+            <h3>六步闭环，让每一次协作持续改进</h3>
+            <p>从流程制定到数据复盘，每一步都留痕可查，持续驱动流程优化。</p>
+          </div>
+          <div class="flow-diagram">
+            <svg class="flow-svg flow-svg-desktop" viewBox="0 0 1120 190" fill="none" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="flowGradD" x1="15" y1="0" x2="1105" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop class="flow-stop-from"/>
+                  <stop offset="1" class="flow-stop-to"/>
+                </linearGradient>
+                <linearGradient id="flowLoopGradD" x1="1030" y1="0" x2="90" y2="0" gradientUnits="userSpaceOnUse">
+                  <stop class="flow-stop-to"/>
+                  <stop offset="1" class="flow-stop-from"/>
+                </linearGradient>
+                <marker id="flowArrowD" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 8 8">
+                  <path class="flow-arrow-to" d="M0 0 8 4 0 8Z"/>
+                </marker>
+                <marker id="flowArrowLoopD" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 8 8">
+                  <path class="flow-arrow-from" d="M0 0 8 4 0 8Z"/>
+                </marker>
+              </defs>
+              <path class="flow-loop" d="M1030 96V150Q1030 164 1016 164H104Q90 164 90 150V102" stroke="url(#flowLoopGradD)" marker-end="url(#flowArrowLoopD)"/>
+              <path class="flow-line" d="M170 54H197" stroke="url(#flowGradD)" marker-end="url(#flowArrowD)"/>
+              <path class="flow-line" d="M358 54H385" stroke="url(#flowGradD)" marker-end="url(#flowArrowD)"/>
+              <path class="flow-line" d="M546 54H573" stroke="url(#flowGradD)" marker-end="url(#flowArrowD)"/>
+              <path class="flow-line" d="M734 54H761" stroke="url(#flowGradD)" marker-end="url(#flowArrowD)"/>
+              <path class="flow-line" d="M922 54H949" stroke="url(#flowGradD)" marker-end="url(#flowArrowD)"/>
+              <g>
+                <rect class="flow-node" x="15" y="12" width="150" height="84" rx="5"/>
+                <rect x="78" y="27" width="24" height="3" rx="1.5" fill="url(#flowGradD)"/>
+                <text class="flow-step" x="90" y="50" text-anchor="middle">01</text>
+                <text class="flow-label" x="90" y="76" text-anchor="middle">制定流程</text>
+              </g>
+              <g>
+                <rect class="flow-node" x="203" y="12" width="150" height="84" rx="5"/>
+                <rect x="266" y="27" width="24" height="3" rx="1.5" fill="url(#flowGradD)"/>
+                <text class="flow-step" x="278" y="50" text-anchor="middle">02</text>
+                <text class="flow-label" x="278" y="76" text-anchor="middle">流程审核</text>
+              </g>
+              <g>
+                <rect class="flow-node" x="391" y="12" width="150" height="84" rx="5"/>
+                <rect x="454" y="27" width="24" height="3" rx="1.5" fill="url(#flowGradD)"/>
+                <text class="flow-step" x="466" y="50" text-anchor="middle">03</text>
+                <text class="flow-label" x="466" y="76" text-anchor="middle">流程运用</text>
+              </g>
+              <g>
+                <rect class="flow-node" x="579" y="12" width="150" height="84" rx="5"/>
+                <rect x="642" y="27" width="24" height="3" rx="1.5" fill="url(#flowGradD)"/>
+                <text class="flow-step" x="654" y="50" text-anchor="middle">04</text>
+                <text class="flow-label" x="654" y="76" text-anchor="middle">产出审核</text>
+              </g>
+              <g>
+                <rect class="flow-node" x="767" y="12" width="150" height="84" rx="5"/>
+                <rect x="830" y="27" width="24" height="3" rx="1.5" fill="url(#flowGradD)"/>
+                <text class="flow-step" x="842" y="50" text-anchor="middle">05</text>
+                <text class="flow-label" x="842" y="76" text-anchor="middle">数据分析</text>
+              </g>
+              <g>
+                <rect class="flow-node" x="955" y="12" width="150" height="84" rx="5"/>
+                <rect x="1018" y="27" width="24" height="3" rx="1.5" fill="url(#flowGradD)"/>
+                <text class="flow-step" x="1030" y="50" text-anchor="middle">06</text>
+                <text class="flow-label" x="1030" y="76" text-anchor="middle">流程改进</text>
+              </g>
+              <rect class="flow-pill" x="508" y="152" width="104" height="24" rx="12"/>
+              <text class="flow-pill-text" x="560" y="168" text-anchor="middle">持续改进闭环</text>
+            </svg>
+            <svg class="flow-svg flow-svg-mobile" viewBox="0 0 360 504" fill="none" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="flowGradM" x1="0" y1="12" x2="0" y2="490" gradientUnits="userSpaceOnUse">
+                  <stop class="flow-stop-from"/>
+                  <stop offset="1" class="flow-stop-to"/>
+                </linearGradient>
+                <linearGradient id="flowLoopGradM" x1="0" y1="461" x2="0" y2="41" gradientUnits="userSpaceOnUse">
+                  <stop class="flow-stop-to"/>
+                  <stop offset="1" class="flow-stop-from"/>
+                </linearGradient>
+                <marker id="flowArrowM" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 8 8">
+                  <path class="flow-arrow-to" d="M0 0 8 4 0 8Z"/>
+                </marker>
+                <marker id="flowArrowLoopM" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse" viewBox="0 0 8 8">
+                  <path class="flow-arrow-from" d="M0 0 8 4 0 8Z"/>
+                </marker>
+              </defs>
+              <path class="flow-loop" d="M68 461H46Q32 461 32 447V55Q32 41 46 41H62" stroke="url(#flowLoopGradM)" marker-end="url(#flowArrowLoopM)"/>
+              <path class="flow-line" d="M193 73V90" stroke="url(#flowGradM)" marker-end="url(#flowArrowM)"/>
+              <path class="flow-line" d="M193 157V174" stroke="url(#flowGradM)" marker-end="url(#flowArrowM)"/>
+              <path class="flow-line" d="M193 241V258" stroke="url(#flowGradM)" marker-end="url(#flowArrowM)"/>
+              <path class="flow-line" d="M193 325V342" stroke="url(#flowGradM)" marker-end="url(#flowArrowM)"/>
+              <path class="flow-line" d="M193 409V426" stroke="url(#flowGradM)" marker-end="url(#flowArrowM)"/>
+              <g>
+                <rect class="flow-node" x="68" y="12" width="250" height="58" rx="5"/>
+                <text class="flow-step" x="193" y="34" text-anchor="middle">01</text>
+                <text class="flow-label" x="193" y="56" text-anchor="middle">制定流程</text>
+              </g>
+              <g>
+                <rect class="flow-node" x="68" y="96" width="250" height="58" rx="5"/>
+                <text class="flow-step" x="193" y="118" text-anchor="middle">02</text>
+                <text class="flow-label" x="193" y="140" text-anchor="middle">流程审核</text>
+              </g>
+              <g>
+                <rect class="flow-node" x="68" y="180" width="250" height="58" rx="5"/>
+                <text class="flow-step" x="193" y="202" text-anchor="middle">03</text>
+                <text class="flow-label" x="193" y="224" text-anchor="middle">流程运用</text>
+              </g>
+              <g>
+                <rect class="flow-node" x="68" y="264" width="250" height="58" rx="5"/>
+                <text class="flow-step" x="193" y="286" text-anchor="middle">04</text>
+                <text class="flow-label" x="193" y="308" text-anchor="middle">产出审核</text>
+              </g>
+              <g>
+                <rect class="flow-node" x="68" y="348" width="250" height="58" rx="5"/>
+                <text class="flow-step" x="193" y="370" text-anchor="middle">05</text>
+                <text class="flow-label" x="193" y="392" text-anchor="middle">数据分析</text>
+              </g>
+              <g>
+                <rect class="flow-node" x="68" y="432" width="250" height="58" rx="5"/>
+                <text class="flow-step" x="193" y="454" text-anchor="middle">06</text>
+                <text class="flow-label" x="193" y="476" text-anchor="middle">流程改进</text>
+              </g>
+              <text class="flow-pill-text flow-pill-text-rot" x="16" y="244" text-anchor="middle" transform="rotate(-90 16 244)">持续改进闭环</text>
+            </svg>
+            <ol class="sr-only" aria-label="六步闭环业务流程">
+              <li>制定流程</li>
+              <li>流程审核</li>
+              <li>流程运用</li>
+              <li>产出审核</li>
+              <li>数据分析</li>
+              <li>流程改进</li>
+              <li>流程改进后回到制定流程，形成持续改进闭环</li>
+            </ol>
+          </div>
         </div>
         <div class="product-list">
           <article class="product-card glass reveal" style="--delay:0ms">
